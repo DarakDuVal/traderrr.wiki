@@ -1,3 +1,338 @@
+===================================================================================== 2025-11-27
+
+ 📊 Roadmap Status & Open Issues Analysis
+
+  Current Status: 13 Open Issues
+
+  ---
+  🎯 MILESTONE 1: "First Release" (Production-Ready) - 4 Issues
+
+  These are required for the first production-ready release:
+
+  🔴 CRITICAL - Blocking Release
+
+  | #   | Issue                                        | Status      | Effort | Category       |
+  |-----|----------------------------------------------|-------------|--------|----------------|
+  | #35 | Fix UI with new API endpoints (require auth) | Open        | Medium | Bug 🐛         |
+  | #34 | Add authentication button on OpenAPI view    | Open        | Small  | Bug 🐛         |
+  | #11 | Add multi-portfolio management per user      | Open        | Large  | Enhancement 💡 |
+  | #14 | Add OpenAPI documentation                    | ✅ COMPLETED | -      | Feature ✓      |
+
+  Status Summary:
+  - ✅ Issue #14: OpenAPI specification (COMPLETED - commit 771a887)
+  - ⚠️ Issue #35: UI broken - needs authentication headers
+  - ⚠️ Issue #34: Swagger UI needs auth support
+  - 📋 Issue #11: Multi-portfolio management (large feature)
+
+  ---
+  🟡 BACKLOG: Issues Not Yet Started - 9 Open Issues
+
+  High-Priority (Should Do)
+
+  | #   | Title                                                                      | Type    | Effort | Impact                      |
+  |-----|----------------------------------------------------------------------------|---------|--------|-----------------------------|
+  | #33 | Review all repo documentation (README, CONTRIBUTING, SECURITY, API)        | 📚 Docs | Medium | Critical - ensures accuracy |
+  | #15 | Improve database organization (critical missing table + duplicate schemas) | 🔧 Bug  | Medium | Blocker for stability       |
+  | #26 | Fix RuntimeWarning in signal_generator.py                                  | 🐛 Bug  | Small  | Code quality                |
+  | #27 | Add code health/CI-CD status badges on README                              | 📚 Docs | Small  | Visibility                  |
+
+  Medium-Priority (Nice to Have)
+
+  | #   | Title                                   | Type       | Effort | Impact         |
+  |-----|-----------------------------------------|------------|--------|----------------|
+  | #25 | Create wireframe/mockup for UI (design) | 🎨 UX      | Large  | UI Improvement |
+  | #24 | Add logger output to user interface     | 💡 Feature | Medium | UX Enhancement |
+  | #36 | Establish logo and design templates     | 🎨 Design  | Medium | Branding       |
+
+  Lower-Priority (Future)
+
+  | #   | Title                                          | Type            | Effort | Impact                       |
+  |-----|------------------------------------------------|-----------------|--------|------------------------------|
+  | #23 | Workflow to test with latest dependencies      | 🔧 DevOps       | Medium | Stability                    |
+  | #22 | ✅ Add issue templates                          | 📚 Project Mgmt | Small  | ✅ COMPLETED (commit 2a30a7d) |
+  | #21 | Introduce BDD for user-oriented tests          | 🧪 Testing      | Large  | Quality                      |
+  | #17 | Parallelize ticker updates                     | ⚡ Performance   | Medium | Speed                        |
+  | #13 | Add notification via email                     | 💡 Feature      | Large  | UX                           |
+  | #12 | Add scenario management                        | 💡 Feature      | Large  | Portfolio                    |
+  | #10 | Add broker system for signal streaming         | 💡 Feature      | Large  | Integration                  |
+  | #9  | Support multiple databases (PostgreSQL, MySQL) | 💡 Feature      | Large  | Scalability                  |
+
+  ---
+  📈 Recommended Work Order (Next Sprint)
+
+  ✅ Completed This Session
+
+  ✓ Issue #1:  Add unit tests (270 tests, 78% coverage)
+  ✓ Issue #18: Dependabot configuration
+  ✓ Issue #14: OpenAPI documentation + Swagger UI
+  ✓ Issue #19: Comprehensive SECURITY.md
+  ✓ Issue #22: Issue templates (lightweight system)
+
+  🎯 Recommended Next: Issue #35 (HIGH PRIORITY - Blocking Demo)
+
+  Title: Fix UI with new API endpoints (require authentication)
+
+  Why:
+  - Blocks the "First Release" milestone
+  - Demo/UI completely broken
+  - Quick fix with high impact
+
+  What's Wrong:
+  - API endpoints require Bearer token authentication
+  - UI doesn't send authentication headers
+  - Users see 401 errors instead of data
+
+  Effort: Medium (2-3 hours)
+  - Find all API calls in app/web/dashboard.py
+  - Add authentication headers to requests
+  - Test with working endpoints
+
+  ---
+  🔧 Secondary: Issue #15 (TECHNICAL DEBT - Stability)
+
+  Title: Improve database organization and setup
+
+  Why:
+  - Critical: portfolio_positions table is missing
+  - High: Duplicate database schemas in 2 locations
+  - Medium: Write-only tables (signal_history, portfolio_performance) never read
+  - Low: Unused trade_log table exists
+
+  What's Needed:
+  PRIORITY 1 (TODAY):
+  ✓ Add portfolio_positions table to config/database.py
+  ✓ Remove duplicate _create_tables() from data_manager.py
+
+  PRIORITY 2 (THIS SPRINT):
+  ✓ Implement /api/signal-history retrieval endpoint
+  ✓ Implement /api/portfolio-performance dashboard endpoint
+
+  PRIORITY 3 (NEXT SPRINT):
+  ✓ Remove unused trade_log table
+  ✓ Create docs/DATABASE_SCHEMA.md
+
+  Effort: Large (6-8 hours for full resolution)
+
+  ---
+  📚 Tertiary: Issue #33 (QUALITY - Documentation Review)
+
+  Title: Review all repo documentation for accuracy and completeness
+
+  Scope:
+  - README.md - verify setup instructions still work
+  - CONTRIBUTING.md - check guidelines align with current workflow
+  - SECURITY.md - ✅ just created, verify completeness
+  - API.md - verify endpoint documentation matches implementation
+  - docs/* - check all existing documentation
+
+  Why:
+  - Ensures consistency with new changes
+  - New contributors get accurate information
+  - Catch any outdated guidance
+
+  Effort: Medium (4-5 hours)
+
+  ---
+  💼 Full Roadmap Summary
+
+  COMPLETED (This Session):
+  ✅ #1  - Unit tests (270 tests)
+  ✅ #18 - Dependabot integration
+  ✅ #14 - OpenAPI 3.0 + Swagger UI
+  ✅ #19 - Security policy
+  ✅ #22 - Issue templates
+
+  FIRST RELEASE (Milestone):
+  ⚠️  #35 - Fix UI authentication (NEXT)
+  ⚠️  #34 - Add auth to OpenAPI view (AFTER #35)
+  📋 #11 - Multi-portfolio management (LARGE)
+
+  HIGH-PRIORITY BACKLOG:
+  🔴 #15 - Database cleanup (CRITICAL)
+  🟡 #33 - Documentation review (QUALITY)
+  🟡 #26 - Fix RuntimeWarning (SMALL BUG)
+  🟡 #27 - Add status badges (DOCS)
+
+  MEDIUM-PRIORITY:
+  💡 #25 - UI/UX wireframe
+  💡 #24 - Logger to UI
+  💡 #36 - Design & branding
+
+  FUTURE (Larger Features):
+  🚀 #23 - Dependency update workflow
+  🚀 #21 - BDD testing
+  🚀 #17 - Parallelize data updates
+  🚀 #13 - Email notifications
+  🚀 #12 - Portfolio scenarios
+  🚀 #10 - Message broker for signals
+  🚀 #9  - Multiple database support
+
+  ---
+  📋 Decision: What to Work On Next?
+
+  Option A: UI Fix First (Quick Win) ⭐ RECOMMENDED
+
+  - Focus: Issue #35 (Fix UI authentication)
+  - Time: ~2-3 hours
+  - Impact: Users can actually use the application
+  - Follow-up: Issue #34 (add auth to Swagger UI)
+
+  Option B: Database Cleanup (Foundation)
+
+  - Focus: Issue #15 (Database organization)
+  - Time: ~6-8 hours
+  - Impact: Stability, prevents runtime failures
+  - Prerequisite: Better for long-term health
+
+  Option C: Documentation Review (Quality)
+
+  - Focus: Issue #33 (Verify all docs)
+  - Time: ~4-5 hours
+  - Impact: Ensures contributors have accurate info
+
+  Option D: Small Wins (Quick) ✅ BEST FOR MOMENTUM
+
+  1. Issue #26: Fix RuntimeWarning (30 mins)
+  2. Issue #27: Add status badges (1 hour)
+  3. Issue #35: Fix UI auth (2-3 hours)
+  4. Total: ~4 hours, 3 issues closed
+
+  ---
+
+● Bash(gh issue list --state open --json number,title,milestone --query '.[] | "\(.number) | \(.title) | \(.milestone.title // "NO MILESTONE")"' | head -20)
+  ⎿  unknown flag: --query         
+
+     Usage:  gh issue list [flags]
+     … +15 lines (ctrl+o to expand)
+
+● Bash(gh issue list --state open --json number,title,milestone | python -m json.tool | head -100)
+  ⎿  [                             
+         {
+             "milestone": null,
+     … +97 lines (ctrl+o to expand)
+
+● Perfect! Here's your roadmap status with clear recommendations:
+
+  ---
+  🎯 EXECUTIVE SUMMARY
+
+  13 issues open | 5 recently completed | 4 in "First Release" milestone
+
+  Issues Recently Completed ✅
+
+  #1  - Unit tests (270 tests, 78% coverage)
+  #18 - Dependabot integration
+  #14 - OpenAPI 3.0 + Swagger UI
+  #19 - Comprehensive SECURITY.md
+  #22 - Lightweight issue templates
+
+  First Release Milestone Status (4 Issues)
+
+  ✅ #14  - OpenAPI documentation        [DONE - commit 771a887]
+  ⚠️  #35  - Fix UI authentication       [BLOCKED - UI broken]
+  ⚠️  #34  - Auth button on Swagger      [BLOCKED - depends on #35]
+  📋 #11  - Multi-portfolio management   [NOT STARTED - large feature]
+
+  ---
+  🚀 NEXT ISSUE TO WORK ON: #35 (Recommended)
+
+  Issue #35: "Fix UI with new API endpoints which require authentication"
+
+  Why This First?
+  - ✅ Blocks demo/testing (users get 401 errors)
+  - ✅ Quick fix (2-3 hours)
+  - ✅ High impact (application becomes usable)
+  - ✅ High confidence (clear problem, known solution)
+  - ✅ Prerequisite for #34
+
+  The Problem:
+  - All API endpoints require Bearer token authentication
+  - UI (app/web/dashboard.py) doesn't include auth headers
+  - Result: UI calls fail with 401 Unauthorized
+
+  The Solution:
+  1. Find all self.client.get(), .post(), etc. calls in UI code
+  2. Add authentication headers: headers={'Authorization': 'Bearer API_KEY'}
+  3. Test with working API endpoints
+  4. Update any hardcoded placeholders
+
+  Time Estimate: 2-3 hours
+  Blocking: Yes (demo broken)
+  Milestone: First Release
+
+  ---
+  🎯 ALTERNATIVE SEQUENCING
+
+  If you prefer quick momentum (close 3 issues in ~4 hours):
+
+  Fast-Track Sequence:
+
+  1. #26 (30 mins) - Fix RuntimeWarning in signal_generator.py - TRIVIAL
+  2. #27 (1 hour) - Add status badges to README - QUICK
+  3. #35 (2-3 hours) - Fix UI authentication - IMPACTFUL
+  4. Total: 3-4 hours, 3 issues closed ✅
+
+  ---
+  📊 COMPREHENSIVE ISSUE BREAKDOWN
+
+  🔴 CRITICAL (Blocks Release)
+
+  | Issue | Title                      | Effort        | Status          |
+  |-------|----------------------------|---------------|-----------------|
+  | #35   | Fix UI - API auth required | Medium (2-3h) | NEXT ⭐          |
+  | #34   | Add auth to Swagger UI     | Small (1-2h)  | After #35       |
+  | #15   | Database schema issues     | Large (6-8h)  | Stability issue |
+
+  🟡 HIGH (Should Do This Sprint)
+
+  | Issue | Title                         | Effort        | Status        |
+  |-------|-------------------------------|---------------|---------------|
+  | #33   | Review documentation accuracy | Medium (4-5h) | Quality check |
+  | #26   | Fix RuntimeWarning            | Small (30m)   | Quick fix     |
+  | #27   | Add status badges             | Small (1h)    | Visibility    |
+
+  🟢 MEDIUM (Nice to Have)
+
+  | Issue | Title                | Effort         | Status       |
+  |-------|----------------------|----------------|--------------|
+  | #36   | Design templates     | Medium (3-4h)  | Branding     |
+  | #25   | UI/UX wireframe      | Large (8-10h)  | Design       |
+  | #24   | Logger to UI         | Medium (3-4h)  | UX feature   |
+  | #11   | Multi-portfolio mgmt | Large (10-12h) | Milestone #1 |
+
+  🔵 LOWER PRIORITY (Future)
+
+  | Issue | Title               | Effort         | Status       |
+  |-------|---------------------|----------------|--------------|
+  | #23   | Dependency workflow | Medium (3-4h)  | DevOps       |
+  | #21   | BDD testing         | Large (8-10h)  | Quality      |
+  | #17   | Parallelize updates | Medium (4-5h)  | Performance  |
+  | #13   | Email notifications | Large (8-10h)  | Feature      |
+  | #12   | Scenario management | Large (10-12h) | Feature      |
+  | #10   | Message broker      | Large (10-12h) | Integration  |
+  | #9    | Multiple DB support | Large (12-16h) | Architecture |
+
+  ---
+  ✨ My Recommendation
+
+  Start with Issue #35 because:
+
+  1. Clear blockers: Demo/UI completely broken
+  2. Well-defined: Exact problem identified, clear solution
+  3. Time-bound: 2-3 hours, achievable in one session
+  4. Necessary: Required for "First Release" milestone
+  5. Prerequisite: Enables #34 to be worked on next
+  6. Momentum: Visible, meaningful progress
+
+  After #35, naturally flows to:
+  - #34 (add auth to Swagger) - same domain, 1-2 hours
+  - Then you can tackle #15 (database) or #33 (docs)
+
+
+
+
+======================================================================================== 2025-11-25
+
 📋 REVISED STRATEGIC OVERVIEW - Updated GitHub Issues Analysis
 
   Current Status Summary
